@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="bg-[#FBFCF8] overflow-x-hidden">
+    <header class="w-[100%] mt-5 flex items-center justify-center">
+      <nav
+        class="bg-[#B53324] w-[90%] h-15 flex items-center justify-around rounded-sm shadow-[5px_5px_0px_#E4281F66] px-2 md:w-[60%]"
+      >
+        <div
+          class="menuBurguer bg-[#FFBE54] w-9 h-9 rounded-[100%] flex items-center justify-center md:hidden"
+        >
+          <img src="imgs/menu.png" alt="" />
+        </div>
+        <a href="#" class="hidden md:flex"
+          ><h3 class="text-[#FFD99B] text-sm">About Us</h3></a
+        >
+        <a href="#"><h3 class="text-[#FFD99B] text-sm">Restaurant</h3></a>
+        <a href="#" class="hidden md:flex"
+          ><h3 class="text-[#FFD99B] text-sm">Careers</h3></a
+        >
+        <a href="#"
+          ><h3
+            class="text-[#FFBE54] text-sm relative flex justify-center before:content-[''] before:w-[80%] before:h-[2.2px] before:rounded-sm before:bg-[#FFBE54] before:absolute before:bottom-[-2px]"
+          >
+            Menu
+          </h3></a
+        >
+        <a href="#" class="hidden md:flex"
+          ><h3 class="text-[#FFD99B] text-sm">Contact</h3></a
+        >
+      </nav>
+    </header>
+    <main>
+      <div
+        class="title w-[95%] mt-8 mx-auto flex justify-center items-center gap-10"
+      >
+        <div class="line w-[38%] h-1 bg-[#E4281F]"></div>
+        <h1
+          class="text-xl text-[#EAA027] font-semibold tracking-wide lg:text-2xl"
+        >
+          MENU
+        </h1>
+        <div class="line w-[38%] h-1 bg-[#E4281F]"></div>
+      </div>
+
+      <section class="countryFilter w-[90%] mx-auto my-8 flex flex-col gap-8">
+        <div
+          class="filter w-39 bg-[#F4E2CE]/50 flex items-center py-2 pl-2 rounded-r-md border-b-3 border-[#FFBE54] gap-3 md:w-44"
+        >
+          <img src="imgs/filter.png" alt="" class="w-[15%]" />
+          <h3 class="text-[#FFBE54] font-semibold">Filter By:</h3>
+        </div>
+        <div
+          class="countries w-full flex items-center justify-around flex-wrap gap-2"
+        >
+          <div
+            class="country bg-[#FFB961] w-22 h-16 rounded-md flex items-center justify-center cursor-pointer lg:w-28 lg:h-20"
+            data-country="Turkish"
+          >
+            <img
+              src="imgs/Flag_of_Turkey.svg"
+              alt=""
+              class="w-[65%] rounded-sm border-b-[4px] border-black"
+            />
+          </div>
+          <div
+            class="country bg-[#FFB961] w-22 h-16 rounded-md flex items-center justify-center cursor-pointer lg:w-28 lg:h-20"
+            data-country="French"
+          >
+            <img
+              src="imgs/Flag_of_France.svg.png"
+              alt=""
+              class="w-[65%] rounded-sm border-b-[4px] border-black"
+            />
+          </div>
+          <div
+            class="country bg-[#FFB961] w-22 h-16 rounded-md flex items-center justify-center cursor-pointer lg:w-28 lg:h-20"
+            data-country="Italian"
+          >
+            <img
+              src="imgs/italyFlag.png"
+              alt=""
+              class="w-[65%] rounded-sm border-b-[4px] border-black"
+            />
+          </div>
+          <div
+            class="country bg-[#FFB961] w-22 h-16 rounded-md flex items-center justify-center cursor-pointer lg:w-28 lg:h-20"
+            data-country="Russian"
+          >
+            <img
+              src="imgs/russiaFlag.png"
+              alt=""
+              class="w-[65%] rounded-sm border-b-[4px] border-black"
+            />
+          </div>
+          <div
+            class="country bg-[#FFB961] w-22 h-16 rounded-md flex items-center justify-center cursor-pointer lg:w-28 lg:h-20"
+            data-country="Spanish"
+          >
+            <img
+              src="imgs/spainFlag.png"
+              alt=""
+              class="w-[65%] rounded-sm border-b-[4px] border-black"
+            />
+          </div>
+          <div
+            class="country bg-[#FFB961] w-22 h-16 rounded-md flex items-center justify-center cursor-pointer lg:w-28 lg:h-20"
+            data-country="Japanese"
+          >
+            <img
+              src="imgs/Flag_of_Japan.svg.png"
+              alt=""
+              class="w-[65%] rounded-sm border-b-[4px] border-black"
+            />
+          </div>
+        </div>
+      </section>
+      <section class="allFoods">
+        <div class="sep w-full flex items-center justify-center gap-3">
+          <div class="yellowLine w-[32%] h-1 bg-yellow-200"></div>
+          <img src="imgs/pan.png" alt="" class="w-8" />
+          <div class="yellowLine w-[32%] h-1 bg-yellow-200"></div>
+        </div>
+
+        <div
+          class="foods w-full flex flex-wrap justify-center gap-10 my-8 px-3"
+        ></div>
+      </section>
+    </main>
+  </body>
+  <script>
+    const countries = document.querySelectorAll(".countries>.country");
+    const container = document.querySelector(".foods");
+
+    async function foodFetch(filter, img) {
+      // FEITO COM AWAIT (MAIS MODERNO)
+      try {
+        const response = await fetch(
+          `https://www.themealdb.com/api/json/v1/1/filter.php?a=${filter}`,
+        );
+
+        if (!response.ok) {
+          throw new Error("Ocorreu um erro durante a requisição");
+        }
+
+        const data = await response.json();
+
+        for (let i = 0; i < 3; i++) {
+          const foodId = data.meals[i].idMeal;
+
+          const responseID = await fetch(
+            `https://www.themealdb.com/api/json/v1/1/lookup.php?i=${foodId}`,
+          );
+          const foodInfo = await responseID.json();
+
+          const {
+            strMeal: foodN,
+            strCategory: foodC,
+            strMealThumb: foodI,
+          } = foodInfo.meals[0];
+
+          const foodElement = document.createElement("div");
+
+          foodElement.innerHTML = `
+            <div
+            class="food w-39 bg-[#F4E2CE] h-55 border-t-4 border-[#FFB961] rounded-b-[7px] flex flex-col items-center justify-center"
+            >
+            <div class="w-[75%] h-[50%] rounded-b-md overflow-hidden">
+              <img
+              src="${foodI}"
+              alt=""
+              class=" block object-cover w-full h-full"
+              />
+              </div>
+              <div class="foodName flex justify-center items-center text-center relative group">
+                <h1 class="w-30 truncate font-bold">${foodN}</h1>
+                <span class="bg-white absolute text-sm whitespace-nowrap bottom-[-35px] z-3 px-2 py-1 rounded-sm border-[2px] border-[#FFB961] opacity-0 group-hover:flex group-hover:opacity-100 transition duration-300"><h3 class="text-black/80">${foodN}</h3></span>
+              </div>
+
+            <div class="w-full h-10 mt-2 px-3 flex items-center justify-around">
+              <div
+                class="categoryC w-8 h-8 flex items-center justify-center rounded-[50%] overflow-hidden border-3 border-[#E59229]"
+              >
+                <img src="imgs/${img}" alt="" class="block w-full h-full object-cover" />
+              </div>
+              <p
+                class="category text-sm font-semibold relative before:absolute before:left-[-8px] before:w-[3px] before:h-full before:bg-[#E59229] before:content-[''] before:rounded-md"
+              >${foodC}</p>
+            </div>
+          </div>
+            `;
+
+          container.appendChild(foodElement);
+        }
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    let clickC = false;
+
+    for (const country of countries) {
+      let allCountries = country.dataset.country;
+      const countryImgHTTP = country.querySelector("img").src;
+      const countryImg = countryImgHTTP.split("/").pop();
+
+      foodFetch(allCountries, countryImg);
+
+      country.addEventListener("click", async (e) => {
+        container.innerHTML = "";
+        const countryName = country.dataset.country;
+
+        if (clickC) return;
+
+        clickC = true;
+
+        await foodFetch(countryName, countryImg);
+
+        clickC = false;
+      });
+    }
+  </script>
+</html>

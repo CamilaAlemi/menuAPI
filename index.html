@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   </head>
   <body class="bg-[#FBFCF8] overflow-x-hidden">
@@ -150,7 +151,7 @@
 
         const data = await response.json();
 
-        for (let i = 0; i < 3; i++) {
+        for (let i = 0; i < 4; i++) {
           const foodId = data.meals[i].idMeal;
 
           const responseID = await fetch(
@@ -202,27 +203,36 @@
       }
     }
 
-    let clickC = false;
+    async function init() {
+      for (const country of countries) {
+        let allCountries = country.dataset.country;
+        const countryImg = country.querySelector("img").src.split("/").pop();
 
-    for (const country of countries) {
-      let allCountries = country.dataset.country;
-      const countryImgHTTP = country.querySelector("img").src;
-      const countryImg = countryImgHTTP.split("/").pop();
+        await foodFetch(allCountries, countryImg);
 
-      foodFetch(allCountries, countryImg);
+        country.addEventListener("click", async () => {
+          container.innerHTML = "";
 
-      country.addEventListener("click", async (e) => {
-        container.innerHTML = "";
-        const countryName = country.dataset.country;
+          if (country.classList.contains("selected")) {
+            country.classList.remove("selected");
+            for (item of countries) {
+              await foodFetch(
+                item.dataset.country,
+                item.querySelector("img").src.split("/").pop(),
+              );
+            }
+            return;
+          }
 
-        if (clickC) return;
+          countries.forEach((item) => item.classList.remove("selected"));
 
-        clickC = true;
+          country.classList.add("selected");
 
-        await foodFetch(countryName, countryImg);
-
-        clickC = false;
-      });
+          await foodFetch(country.dataset.country, countryImg);
+        });
+      }
     }
+
+    init();
   </script>
 </html>

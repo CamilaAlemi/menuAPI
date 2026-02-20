@@ -139,7 +139,7 @@
     const container = document.querySelector(".foods");
 
     async function foodFetch(filter, img) {
-      // FEITO COM AWAIT (MAIS MODERNO)
+      // FEITO COM PROMISE (MAIS ÁGIL E PROFISSIONAL)
       try {
         const response = await fetch(
           `https://www.themealdb.com/api/json/v1/1/filter.php?a=${filter}`,
@@ -151,24 +151,37 @@
 
         const data = await response.json();
 
+        const promises = [];
+
         for (let i = 0; i < 4; i++) {
           const foodId = data.meals[i].idMeal;
 
-          const responseID = await fetch(
-            `https://www.themealdb.com/api/json/v1/1/lookup.php?i=${foodId}`,
+          promises.push(
+            fetch(
+              `https://www.themealdb.com/api/json/v1/1/lookup.php?i=${foodId}`,
+            ).then((res) => res.json()),
           );
-          const foodInfo = await responseID.json();
+        }
+        const foodsInfos = await Promise.all(promises);
 
+        for (let fi of foodsInfos) {
           const {
             strMeal: foodN,
             strCategory: foodC,
             strMealThumb: foodI,
-          } = foodInfo.meals[0];
+          } = fi.meals[0];
+          createCard(foodN, foodC, foodI, img);
+        }
+      } catch (error) {
+        alert(error.message);
+      }
+    }
 
-          const foodElement = document.createElement("div");
+    function createCard(foodN, foodC, foodI, imgC) {
+      const foodElement = document.createElement("div");
 
-          foodElement.innerHTML = `
-            <div
+      foodElement.innerHTML = `
+          <div
             class="food w-39 bg-[#F4E2CE] h-55 border-t-4 border-[#FFB961] rounded-b-[7px] flex flex-col items-center justify-center"
             >
             <div class="w-[75%] h-[50%] rounded-b-md overflow-hidden">
@@ -187,7 +200,7 @@
               <div
                 class="categoryC w-8 h-8 flex items-center justify-center rounded-[50%] overflow-hidden border-3 border-[#E59229]"
               >
-                <img src="imgs/${img}" alt="" class="block w-full h-full object-cover" />
+                <img src="imgs/${imgC}" alt="" class="block w-full h-full object-cover" />
               </div>
               <p
                 class="category text-sm font-semibold relative before:absolute before:left-[-8px] before:w-[3px] before:h-full before:bg-[#E59229] before:content-[''] before:rounded-md"
@@ -195,12 +208,7 @@
             </div>
           </div>
             `;
-
-          container.appendChild(foodElement);
-        }
-      } catch (error) {
-        alert(error.message);
-      }
+      container.appendChild(foodElement);
     }
 
     async function init() {
@@ -208,7 +216,7 @@
         let allCountries = country.dataset.country;
         const countryImg = country.querySelector("img").src.split("/").pop();
 
-        await foodFetch(allCountries, countryImg);
+        foodFetch(allCountries, countryImg);
 
         country.addEventListener("click", async () => {
           container.innerHTML = "";
@@ -216,7 +224,7 @@
           if (country.classList.contains("selected")) {
             country.classList.remove("selected");
             for (item of countries) {
-              await foodFetch(
+              foodFetch(
                 item.dataset.country,
                 item.querySelector("img").src.split("/").pop(),
               );
@@ -228,7 +236,7 @@
 
           country.classList.add("selected");
 
-          await foodFetch(country.dataset.country, countryImg);
+          foodFetch(country.dataset.country, countryImg);
         });
       }
     }

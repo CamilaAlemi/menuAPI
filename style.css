@@ -1,4 +1,22 @@
-.selected{
-    transition: ease 0.3s;
-    opacity: 0.6;
+@font-face {
+  font-family: titles;
+  src: url(fonts/Kepler.otf);
+}
+
+@font-face {
+  font-family: subTitle;
+  src: url(fonts/Lokeya.otf);
+}
+
+h1 {
+    font-family: titles;
+}
+
+h3, p {
+    font-family: subTitle;
+}
+
+.selected {
+  transition: ease 0.3s;
+  opacity: 0.6;
 }

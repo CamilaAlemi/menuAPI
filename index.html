@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Menu API</title>
     <link rel="stylesheet" href="style.css" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   </head>
@@ -54,7 +54,7 @@
           class="filter w-39 bg-[#F4E2CE]/50 flex items-center py-2 pl-2 rounded-r-md border-b-3 border-[#FFBE54] gap-3 md:w-44"
         >
           <img src="imgs/filter.png" alt="" class="w-[15%]" />
-          <h3 class="text-[#FFBE54] font-semibold">Filter By:</h3>
+          <h3 class="text-[#FFBE54] font-medium">Filter By:</h3>
         </div>
         <div
           class="countries w-full flex items-center justify-around flex-wrap gap-2"
@@ -128,15 +128,31 @@
           <div class="yellowLine w-[32%] h-1 bg-yellow-200"></div>
         </div>
 
-        <div
-          class="foods w-full flex flex-wrap justify-center gap-10 my-8 px-3"
-        ></div>
+        <div class="foodWrapper w-full flex justify-center">
+          <div
+            class="foods w-full flex flex-wrap justify-center gap-10 my-8 px-3 hidden"
+          ></div>
+          <div
+            class="spinner w-9 h-9 mt-18 border-4 border-yellow-200 border-t-transparent border-r-transparent rounded-full animate-spin"
+          ></div>
+        </div>
       </section>
     </main>
   </body>
   <script>
     const countries = document.querySelectorAll(".countries>.country");
     const container = document.querySelector(".foods");
+    const spinner = document.querySelector(".spinner");
+
+    function spinnerLoading(state) {
+      if (state) {
+        spinner.classList.remove("hidden");
+        container.classList.add("hidden");
+      } else {
+        spinner.classList.add("hidden");
+        container.classList.remove("hidden");
+      }
+    }
 
     async function foodFetch(filter, img) {
       // FEITO COM PROMISE (MAIS ÁGIL E PROFISSIONAL)
@@ -162,7 +178,10 @@
             ).then((res) => res.json()),
           );
         }
+
+        spinnerLoading(true);
         const foodsInfos = await Promise.all(promises);
+        spinnerLoading(false);
 
         for (let fi of foodsInfos) {
           const {
@@ -192,18 +211,18 @@
               />
               </div>
               <div class="foodName flex justify-center items-center text-center relative group">
-                <h1 class="w-30 truncate font-bold">${foodN}</h1>
+                <h1 class="w-30 truncate">${foodN}</h1>
                 <span class="bg-white absolute text-sm whitespace-nowrap bottom-[-35px] z-3 px-2 py-1 rounded-sm border-[2px] border-[#FFB961] opacity-0 group-hover:flex group-hover:opacity-100 transition duration-300"><h3 class="text-black/80">${foodN}</h3></span>
               </div>
 
             <div class="w-full h-10 mt-2 px-3 flex items-center justify-around">
               <div
-                class="categoryC w-8 h-8 flex items-center justify-center rounded-[50%] overflow-hidden border-3 border-[#E59229]"
+                class="categoryC w-8 h-8 flex items-center justify-center rounded-full overflow-hidden border-3 border-[#E59229]"
               >
                 <img src="imgs/${imgC}" alt="" class="block w-full h-full object-cover" />
               </div>
               <p
-                class="category text-sm font-semibold relative before:absolute before:left-[-8px] before:w-[3px] before:h-full before:bg-[#E59229] before:content-[''] before:rounded-md"
+                class="category text-sm relative before:absolute before:left-[-8px] before:w-[3px] before:h-full before:bg-[#E59229] before:content-[''] before:rounded-md"
               >${foodC}</p>
             </div>
           </div>
@@ -218,7 +237,7 @@
 
         foodFetch(allCountries, countryImg);
 
-        country.addEventListener("click", async () => {
+        country.addEventListener("click", () => {
           container.innerHTML = "";
 
           if (country.classList.contains("selected")) {

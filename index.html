@@ -165,12 +165,20 @@
           throw new Error("Ocorreu um erro durante a requisição");
         }
 
+        if(response == 0){
+          throw new Error("Ocorreu um erro durante a requisição");
+        }
+
         const data = await response.json();
 
         const promises = [];
 
-        for (let i = 0; i < 4; i++) {
+        for (let i = 0; i < 4 && i < data.meals.length; i++) {
           const foodId = data.meals[i].idMeal;
+
+          if (!data.meals || data.meals.length === 0) {
+            throw new Error("There's no food for this country");
+          }
 
           promises.push(
             fetch(
